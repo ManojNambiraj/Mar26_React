@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./Createuser.css"
+import axios from "axios"
 
 const Createuser = () => {
 
@@ -11,16 +12,22 @@ const Createuser = () => {
         password: ""
     })
 
-    const handleChange = ({target: {value, name}}) => {
+    function handleChange({target: {value, name}}) {
         setUserInput({...userInput, [name]: value}) 
     }
 
-    console.log(userInput);
+    const handleSubmit = async (e) => {
+      e.preventDefault()
+
+      const postedData = await axios.post("https://69b17080adac80b427c52e40.mockapi.io/users", userInput)
+
+      console.log(postedData);
+    }
+    
   return (
     <div className="formParent">
-      <form>
+      <form onSubmit={handleSubmit}>
         <h2>User Register</h2>
-
 
         <div class="mb-3">
           <label for="exampleInputEmail1" class="form-label">
