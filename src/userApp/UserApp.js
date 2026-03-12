@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Createuser from "./Createuser";
 import UserList from "./UserList";
+import UpdateUser from "./UpdateUser";
 
 const UserApp = () => {
   return (
@@ -9,6 +10,7 @@ const UserApp = () => {
         <Routes>
             <Route path="/" element={<UserList />} />
             <Route path="/create" element={<Createuser />} />
+            <Route path="/update" element={<UpdateUser />} />
         </Routes>
     </BrowserRouter>
   );

@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import "./Createuser.css"
 import axios from "axios"
+import { useNavigate } from "react-router-dom";
 
 const Createuser = () => {
+
+  const navigate = useNavigate()
 
     const [userInput, setUserInput] = useState({
         name: "",
@@ -21,7 +24,9 @@ const Createuser = () => {
 
       const postedData = await axios.post("https://69b17080adac80b427c52e40.mockapi.io/users", userInput)
 
-      console.log(postedData);
+      if(postedData){
+        navigate("/")
+      }
     }
     
   return (
