@@ -1,9 +1,10 @@
 import axios from "axios";
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 function UpdateUser() {
   const navigate = useNavigate();
+  const { id } = useParams();
 
   const [userInput, setUserInput] = useState({
     name: "",
@@ -13,6 +14,16 @@ function UpdateUser() {
     password: "",
   });
 
+  useEffect(() => {
+    getUserData()
+  }, [])
+
+  const getUserData = async () => {
+    const userData = await axios.get(`https://69b2d2eee06ef68ddd96647d.mockapi.io/employee/${id}`)
+
+    setUserInput(userData.data);
+  }  
+
   function handleChange({ target: { value, name } }) {
     setUserInput({ ...userInput, [name]: value });
   }
@@ -20,8 +31,8 @@ function UpdateUser() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const postedData = await axios.post(
-      "https://69b17080adac80b427c52e40.mockapi.io/users",
+    const postedData = await axios.put(
+      `https://69b2d2eee06ef68ddd96647d.mockapi.io/employee/${id}`,
       userInput,
     );
 
@@ -43,6 +54,7 @@ function UpdateUser() {
             class="form-control"
             id="exampleInputEmail1"
             aria-describedby="emailHelp"
+            value={userInput.name}
             name="name"
             onChange={handleChange}
           />
@@ -57,6 +69,7 @@ function UpdateUser() {
             class="form-control"
             id="exampleInputEmail1"
             aria-describedby="emailHelp"
+             value={userInput.age}
             name="age"
             onChange={handleChange}
           />
@@ -71,6 +84,7 @@ function UpdateUser() {
             class="form-control"
             id="exampleInputEmail1"
             aria-describedby="emailHelp"
+             value={userInput.mobile}
             name="mobile"
             onChange={handleChange}
           />
@@ -85,6 +99,7 @@ function UpdateUser() {
             class="form-control"
             id="exampleInputEmail1"
             aria-describedby="emailHelp"
+             value={userInput.email}
             name="email"
             onChange={handleChange}
           />
@@ -97,6 +112,7 @@ function UpdateUser() {
             type="password"
             class="form-control"
             id="exampleInputPassword1"
+             value={userInput.password}
             name="password"
             onChange={handleChange}
           />

@@ -11,11 +11,20 @@ const UserList = () => {
 
   const getData = async () => {
     const usersData = await axios.get(
-      "https://69b17080adac80b427c52e40.mockapi.io/users",
+      "https://69b2d2eee06ef68ddd96647d.mockapi.io/employee",
     );
 
     setUsers(usersData.data);
   };
+
+  const handleDelete = async (id) => {
+    const deletedData = await axios.delete(`https://69b2d2eee06ef68ddd96647d.mockapi.io/employee/${id}`)
+
+    if(deletedData){
+      getData()
+    }
+    
+  }
 
   return (
     <div>
@@ -35,18 +44,18 @@ const UserList = () => {
           </tr>
         </thead>
         <tbody>
-          {users.map((item) => {
+          {users.map((item, index) => {
             return (
               <tr>
-                <th scope="row">1</th>
+                <th scope="row">{index + 1}</th>
                 <td>{item.name}</td>
                 <td>{item.age}</td>
                 <td>{item.mobile}</td>
                 <td>{item.email}</td>
                 <td>{item.password}</td>
                 <td>
-                  <Link to={"/update"} className="btn btn-sm btn-warning">Edit</Link>
-                  <button className="btn btn-sm btn-danger">Delete</button>
+                  <Link to={`/edit/${item.id}`} className="btn btn-sm btn-warning">Edit</Link>
+                  <button className="btn btn-sm btn-danger" onClick={() => {handleDelete(item.id)}}>Delete</button>
                 </td>
               </tr>
             );

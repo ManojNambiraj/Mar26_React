@@ -22,7 +22,7 @@ const Createuser = () => {
     const handleSubmit = async (e) => {
       e.preventDefault()
 
-      const postedData = await axios.post("https://69b17080adac80b427c52e40.mockapi.io/users", userInput)
+      const postedData = await axios.post("https://69b2d2eee06ef68ddd96647d.mockapi.io/employee", userInput)
 
       if(postedData){
         navigate("/")

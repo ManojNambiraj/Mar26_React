@@ -10,7 +10,7 @@ const UserApp = () => {
         <Routes>
             <Route path="/" element={<UserList />} />
             <Route path="/create" element={<Createuser />} />
-            <Route path="/update" element={<UpdateUser />} />
+            <Route path="/edit/:id" element={<UpdateUser />} />
         </Routes>
     </BrowserRouter>
   );
