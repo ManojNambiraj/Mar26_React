@@ -1,34 +1,41 @@
 import React, { useState } from "react";
-import "./Createuser.css"
-import axios from "axios"
+import "./Createuser.css";
+import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const Createuser = () => {
+  const navigate = useNavigate();
 
-  const navigate = useNavigate()
+  const [userInput, setUserInput] = useState({
+    name: "",
+    age: "",
+    mobile: "",
+    email: "",
+    password: "",
+  });
 
-    const [userInput, setUserInput] = useState({
-        name: "",
-        age: "",
-        mobile: "",
-        email: "",
-        password: ""
-    })
+  function handleChange({ target: { value, name } }) {
+    setUserInput({ ...userInput, [name]: value });
+  }
 
-    function handleChange({target: {value, name}}) {
-        setUserInput({...userInput, [name]: value}) 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const { name, age, mobile, email, password } = userInput;
+
+    const postedData = await axios.post("http://localhost:8000/user/create", {
+      name,
+      age,
+      mobile,
+      email,
+      password,
+    });
+
+    if (postedData) {
+      navigate("/");
     }
+  };
 
-    const handleSubmit = async (e) => {
-      e.preventDefault()
-
-      const postedData = await axios.post("https://69b2d2eee06ef68ddd96647d.mockapi.io/employee", userInput)
-
-      if(postedData){
-        navigate("/")
-      }
-    }
-    
   return (
     <div className="formParent">
       <form onSubmit={handleSubmit}>
@@ -101,7 +108,7 @@ const Createuser = () => {
             onChange={handleChange}
           />
         </div>
-        
+
         <button type="submit" class="btn btn-primary">
           Submit
         </button>

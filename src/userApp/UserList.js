@@ -11,14 +11,14 @@ const UserList = () => {
 
   const getData = async () => {
     const usersData = await axios.get(
-      "https://69b2d2eee06ef68ddd96647d.mockapi.io/employee",
+      "http://localhost:8000/user/userlist",
     );
 
-    setUsers(usersData.data);
+    setUsers(usersData.data.data);
   };
 
-  const handleDelete = async (id) => {
-    const deletedData = await axios.delete(`https://69b2d2eee06ef68ddd96647d.mockapi.io/employee/${id}`)
+  const handleDelete = async (_id) => {
+    const deletedData = await axios.delete(`http://localhost:8000/user/delete/${_id}`)
 
     if(deletedData){
       getData()
@@ -54,8 +54,8 @@ const UserList = () => {
                 <td>{item.email}</td>
                 <td>{item.password}</td>
                 <td>
-                  <Link to={`/edit/${item.id}`} className="btn btn-sm btn-warning">Edit</Link>
-                  <button className="btn btn-sm btn-danger" onClick={() => {handleDelete(item.id)}}>Delete</button>
+                  <Link to={`/edit/${item._id}`} className="btn btn-sm btn-warning">Edit</Link>
+                  <button className="btn btn-sm btn-danger" onClick={() => {handleDelete(item._id)}}>Delete</button>
                 </td>
               </tr>
             );

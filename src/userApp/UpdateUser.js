@@ -19,9 +19,14 @@ function UpdateUser() {
   }, [])
 
   const getUserData = async () => {
-    const userData = await axios.get(`https://69b2d2eee06ef68ddd96647d.mockapi.io/employee/${id}`)
+    try {
+      const userData = await axios.get(`http://localhost:8000/user/users/${id}`)
 
-    setUserInput(userData.data);
+      setUserInput(userData.data.data);
+    } catch (error) {
+      console.log(error);
+      
+    }
   }  
 
   function handleChange({ target: { value, name } }) {
@@ -32,7 +37,7 @@ function UpdateUser() {
     e.preventDefault();
 
     const postedData = await axios.put(
-      `https://69b2d2eee06ef68ddd96647d.mockapi.io/employee/${id}`,
+      `http://localhost:8000/user/edit/${id}`,
       userInput,
     );
 
